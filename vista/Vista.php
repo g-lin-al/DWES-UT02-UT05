@@ -56,8 +56,8 @@ class Vista {
             } else {
                 $ret .= "
                 <form class=\"input-group w-25\">
-                    <input type=\"text\" name=\"user\">
-                    <input type=\"text\" name=\"pass\">
+                    <input type=\"text\" name=\"user\" placeholder=\"Nombre\">
+                    <input type=\"text\" name=\"pass\" placeholder=\"Contraseña\">
                     <button type=\"submit\" name=\"action\" value=\"login\">Conectar</button>
                 </form>";
             }

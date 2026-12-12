@@ -16,6 +16,13 @@ class Controlador {
         include ('plantillas/p_index.php');
     }
 
+    public function generar_pedido() : void {
+        $nombre_usuario = $this->nombre_usuario;
+        $mensaje_estado = '';
+
+        include ('plantillas/p_generar_pedido.php');
+    }
+
     public function gestionar_carta() : void {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
@@ -24,6 +31,13 @@ class Controlador {
 
         $contenedor_prods = mostrar_menu();
         include('plantillas/p_gestionar_menu.php');
+    }
+
+    public function mejores_clientes() {
+        $nombre_usuario = $this->nombre_usuario;
+        $mensaje_estado = '';
+
+        include ('plantillas/p_mejores_clientes.php');
     }
 
     public function actualizar_carta() {

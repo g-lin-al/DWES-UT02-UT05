@@ -2,7 +2,12 @@
     include_once ('vista/Vista.php');
     $view = new Vista();
     $title = "¡Bienvenido/a a MySushi!";
-    $contenido_main = "Bienvenido. Por favor inicia sesión o crea un usuario.";
+
+    if (!isset($_SESSION['user'])) {
+        $contenido_main = "Bienvenido. Por favor inicia sesión o crea un usuario.";
+    } else {
+        $contenido_main = 'Conectado como: '.$_SESSION['user'].'.';
+    }
 
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
@@ -17,6 +22,7 @@
 <?= $view->head($title) ?>
 <?= $view->bodyIni() ?>
 <?= $view->header($title, $nombre_usuario) ?>
+
 <?= $view->navIni() ?>
 <?= $view->actionHref('Inicio', 'main') ?>
 <?= $view->actionHref('Perfil', 'perfil') ?>
@@ -24,10 +30,12 @@
 <?= $view->actionHref('Gestión de carta', 'gestionar_carta') ?>
 <?= $view->actionHref('Mejores clientes', 'mejores_clientes') ?>
 <?= $view->navFin() ?>
+
 <?= $view->mainIni() ?>
 <?= $view->parrafo($contenido_main) ?>
 <?= $view->checkShowStatusDiv($mensaje_estado) ?>
 <?= $view->mainFin() ?>
+
 <?= $view->footer() ?>
 <?= $view->bodyFin() ?>
 <?= $view->htmlFin() ?>
