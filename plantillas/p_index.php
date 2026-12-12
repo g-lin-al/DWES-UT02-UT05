@@ -20,7 +20,7 @@
 <?= $view->navIni() ?>
 <?= $view->actionHref('Inicio', 'main') ?>
 <?= $view->actionHref('Perfil', 'perfil') ?>
-<?= $view->actionHref('Gestionar pedido', 'gestionar_pedido') ?>
+<?= $view->actionHref('Generar pedido', 'generar_pedido') ?>
 <?= $view->actionHref('Gestión de carta', 'gestionar_carta') ?>
 <?= $view->actionHref('Mejores clientes', 'mejores_clientes') ?>
 <?= $view->navFin() ?>

@@ -99,64 +99,10 @@ class Controlador {
         include ('plantillas/p_index.php');
     }
 
-    // public function talleres() : void {
-    //     $garageList = [];
-    //     $errorInfo = '';
-    //     $nombre_usuario = $this->nombre_usuario;
-    //     $mensaje_estado = '';
+    public function perfil() : void {
+        $nombre_usuario = $this->nombre_usuario;
+        $mensaje_estado = '';
 
-    //     try {
-    //         include_once "model/Taller.php";
-    //         $t = new Taller();
-    //         $garageList = $t->getAll();
-    //     } catch (Throwable $e) {
-    //         $errorInfo = $e->getMessage();
-    //     }
-    //     if(!empty($garageList)) {
-    //         $garageLisp_as_key_value = [];
-    //         foreach($garageList as $g) {
-    //             if((isset($g['id']) && isset($g['nombre']))) {
-    //                 $garageLisp_as_key_value[$g['id']] = $g['nombre'];
-    //             }
-    //         }
-    //         $garageList = $garageLisp_as_key_value;
-
-    //         include ('plantillas/p_talleres_form.php');
-    //     } else {
-    //         if(empty($errorInfo)) {
-    //             $errorInfo = 'Unknown error';
-    //         } 
-    //         include ('plantillas/p_error.php');
-    //     }
-    // }
-
-    // public function infoTaller() : void {
-    //     $garageInfo = [];
-    //     $errorInfo = '';
-    //     $nombre_usuario = $this->nombre_usuario;
-    //     $mensaje_estado = '';
-
-    //     if(empty($_GET['id'])) {
-    //         $errorInfo = 'Garage id not set';
-    //     } else {
-    //         $id = $_GET['id'];
-    //         try {
-    //             include_once "model/Taller.php";
-    //             $t = new Taller();
-    //             $garageInfo = $t->getOne($id);
-    //         } catch (Throwable $e) {
-    //             $errorInfo = $e->getMessage();
-    //         }
-    //     }
-    //     if(!empty($garageInfo)) {
-    //         include ('plantillas/p_taller_info.php');
-    //     } else {
-    //         if(empty($errorInfo)) {
-    //             $errorInfo = 'Unknown error: no garageInfo data';
-    //         }
-    //         include ('plantillas/p_error.php');
-    //     }
-    // }
-
-    } // termina la clase Controlador
-        
+        include 'plantillas/p_perfil.php';
+    }
+} // termina la clase Controlador

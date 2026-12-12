@@ -4,7 +4,10 @@
     $title = "Gestionar menú";
 
     $boton_actualizar = "Actualizar";
-    $accion_actualizar= "actualizar_carta";
+    $accion_actualizar = "actualizar_carta";
+
+    $boton_volver = "Volver a Gestión de carta";
+    $accion_volver = "gestionar_carta";
 
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
@@ -22,7 +25,7 @@
 <?= $view->navIni() ?>
 <?= $view->actionHref('Inicio', 'main') ?>
 <?= $view->actionHref('Perfil', 'perfil') ?>
-<?= $view->actionHref('Gestionar pedido', 'gestionar_pedido') ?>
+<?= $view->actionHref('Generar pedido', 'generar_pedido') ?>
 <?= $view->actionHref('Gestión de carta', 'gestionar_carta') ?>
 <?= $view->actionHref('Mejores clientes', 'mejores_clientes') ?>
 <?= $view->navFin() ?>
@@ -31,7 +34,13 @@
 <?= $view->checkShowStatusDiv($mensaje_estado) ?>
 
 <?= $view->formIni() ?>
-<?= $view->actionButton($boton_actualizar, $accion_actualizar) ?>
+<?php
+if ($_GET["action"] == "gestionar_carta") {
+    echo $view->actionButton($boton_actualizar, $accion_actualizar);
+} else if ($_GET["action"] == "actualizar_carta") {
+    echo $view->actionButton($boton_volver, $accion_volver);
+}
+?>
 <?= $contenedor_prods ?>
 <?= $view->formFin() ?>
 
