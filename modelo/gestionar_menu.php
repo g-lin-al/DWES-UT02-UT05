@@ -14,23 +14,22 @@ function mostrar_menu() : string{
     $contenedor_prods = "";
     $contador_prods = 0;
     
-    // ??????????? Usar el name con solo el numero, y al recoger el GET para actualizar ir usandolo para cada linea del csv al escribir ??????????????????????????????????? 
     foreach ($matriz as $prod) {
         if ($prod != []) {
             $contenedor_prods .= '
                     <div>
             ';
-            $contenedor_prods .= '            <input type="text" value="'.$prod["0"].'" name="tipo'.$contador_prods.'[]" >
-                        <input type="text" value="'.$prod["1"].'" name="sabor'.$contador_prods.'[]" >
-                        <input type="number" value="'.$prod["2"].'" name="precio'.$contador_prods.'[]" >
-                        <input type="text" value="'.$prod["3"].'" name="img-url'.$contador_prods.'[]" >';
+            $contenedor_prods .= '            <input type="text" value="'.$prod["0"].'" name="'.$contador_prods.'[\'tipo\']" >
+                        <input type="text" value="'.$prod["1"].'" name="'.$contador_prods.'[\'sabor\']" >
+                        <input type="number" value="'.$prod["2"].'" name="'.$contador_prods.'[\'precio\']" >
+                        <input type="text" value="'.$prod["3"].'" name="'.$contador_prods.'[\'img-url\']" >';
             
             if ($prod[4]) {
                 $contenedor_prods .= '
-                        <input type="text" value="'.$prod["4"].'" name="alergenos'.$contador_prods.'[]" >';
+                        <input type="text" value="'.$prod["4"].'" name="'.$contador_prods.'[\'alergenos\']" >';
             } else {
                 $contenedor_prods .= '
-                        <input type="text" value ="" name="alergenos'.$contador_prods.'[]" >';
+                        <input type="text" value ="" name="'.$contador_prods.'[\'alergenos\']" >';
             }
             $contenedor_prods .= '
                     </div>
@@ -43,8 +42,17 @@ function mostrar_menu() : string{
 }
 
 function actualizar_carta() : string {
-    $array_productos = [];
+    $nuevos_datos = $_GET;
+    array_shift($nuevos_datos);
+    $archivo = fopen("modelo/ficheros/menu.csv", "w+");
 
-    
-    return "Por implementar";
+    foreach ($nuevos_datos as $prod=>$datos) {
+        $fila = [];
+        foreach($datos as $k=>$v) {
+            array_push($fila, $v);
+            }
+        fputcsv($archivo, $fila, "\t", "\"", "\\");
+    }
+
+    return "Vuelva a la gestión de carta para comprobar los cambios";
 }

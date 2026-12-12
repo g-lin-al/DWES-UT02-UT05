@@ -43,6 +43,8 @@ class Controlador {
     public function actualizar_carta() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = 'Carta actualizada.';
+        $accion = $_GET["action"];
+
 
         include ("modelo/gestionar_menu.php");
         $contenedor_prods = actualizar_carta();
@@ -81,7 +83,6 @@ class Controlador {
         if(!isset($this->parametros['user']) || !isset($this->parametros['pass'])) {
             $errorInfo = 'Error: Introduce usuario y contraseña.';
             include ('plantillas/p_error.php');
-            
         } else {
             $user = $this->parametros['user'];
             $pass = $this->parametros['pass'];
@@ -108,7 +109,7 @@ class Controlador {
         session_destroy();
         unset($_SESSION['user']);
         $nombre_usuario = null;
-        $mensaje_estado = "User \"{$this->nombre_usuario}\" disconnected";
+        $mensaje_estado = "Usuario \"{$this->nombre_usuario}\" desconectado.";
 
         include ('plantillas/p_index.php');
     }
