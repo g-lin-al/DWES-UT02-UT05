@@ -2,7 +2,6 @@
     include_once ('vista/Vista.php');
     $view = new Vista();
     $title = "Tu perfil";
-    $contenido_main = "";
 
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
@@ -27,7 +26,7 @@
 <?= $view->navFin() ?>
 
 <?= $view->mainIni() ?>
-<?= $view->parrafo($contenido_main) ?>
+<?= $view->parrafo($perfil) ?>
 <?= $view->checkShowStatusDiv($mensaje_estado) ?>
 <?= $view->mainFin() ?>
 

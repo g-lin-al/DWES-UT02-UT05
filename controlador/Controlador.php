@@ -116,6 +116,19 @@ class Controlador {
     public function perfil() : void {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
+        $perfil= "";
+
+        include_once "modelo/Usuario.php";
+        $u = new Usuario();
+        $array_datos = $u->infoUsuario($nombre_usuario);
+
+        foreach ($array_datos as $k=>$v) {
+            if ($k != "rol"){
+                $perfil .= ucfirst($k).': <input value="'.$v.'" name="'.$k.'" placeholder="Introduce '.$k.'"><br>';
+            } else {
+                $perfil .= ucfirst($k).': <input value="'.$v.'" name="'.$k.'" readonly disabled><br>';
+            }
+        } 
 
         include 'plantillas/p_perfil.php';
     }
