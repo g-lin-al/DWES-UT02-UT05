@@ -4,7 +4,7 @@
     $title = "¡Bienvenido/a a MySushi!";
 
     if (!isset($_SESSION['user'])) {
-        $contenido_main = "Bienvenido. Por favor inicia sesión o crea un usuario.";
+        $contenido_main = "Bienvenido/a. Por favor inicia sesión o crea un usuario.";
     } else {
         $contenido_main = 'Conectado como: '.$_SESSION['user'].'.';
     }
