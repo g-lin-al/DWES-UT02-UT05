@@ -10,7 +10,6 @@ class Usuario {
     }
 
     public function validarUsuario(string $user, string $pass) : bool { // login
-        
         $validacion = false;
         foreach($this->datos as $d) {
             if(($d['usuario'] == $user) && ($d['contrasenia'] == $pass)) {

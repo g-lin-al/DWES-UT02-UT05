@@ -8,9 +8,9 @@ class Vista {
 
     function __construct() {
         $this->footer_nombre = "GLA";
-        $this->fecha = "2026/11/30";
+        $this->fecha = "2026/2027";
         $this->version = "0.4";
-        $this->css = "../CSS/style.css";
+        $this->css = "CSS\style.css";
     }
     
     function htmlIni(string $lang) : string {
@@ -42,12 +42,39 @@ class Vista {
     </body>";
     }
 
-    function header(string $title) : string {
-        return "
+    function header(string $title, ?string $nombre_usuario=null) : string {
+        $ret = "
         <header>
-            <h1>$title</h1>
+            <p>$title</p>
+";
+            if(isset($nombre_usuario)) {
+                $ret .= "
+                <form class=\"input-group w-50\">
+                    <input type=\"text\" readonly disabled value=\"$nombre_usuario\">
+                    <button type=\"submit\" name=\"action\" value=\"logout\">Desconectar</button>
+                </form>";
+            } else {
+                $ret .= "
+                <form class=\"input-group w-25\">
+                    <input type=\"text\" name=\"user\">
+                    <input type=\"text\" name=\"pass\">
+                    <button type=\"submit\" name=\"action\" value=\"login\">Conectar</button>
+                </form>";
+            }
+        $ret .= "
         </header>";
-        
+        return $ret;
+    }
+
+    function navIni() : string {
+    return "
+        <nav>
+        ";
+    }
+
+    function navFin() : string {
+        return "
+            </nav>";
     }
 
     function mainIni() : string {
@@ -70,7 +97,6 @@ class Vista {
     function divFin() : string {
         return "
             </div>";
-        
     }
 
     function formIni() : string {
@@ -81,6 +107,16 @@ class Vista {
     function formFin() : string {
         return "
             </form>";
+    }
+
+    function parrafo(string $contenido) : string {
+        return "<p>$contenido</p>";
+    }
+
+    function titulo(int $indice, string $contenido) : string {
+        return "
+        <h$indice>$contenido</h$indice>
+        ";
     }
 
     function select(array $data_as_key_value, string $name) : string {
@@ -135,6 +171,16 @@ class Vista {
             $href = $text;
         }
         $phtml = "<a href=\"$href\">{$text}</a>";
+        return $phtml;
+    }
+
+    function checkShowStatusDiv(?string $mensaje_estado) : string {
+        $phtml = '';
+        if(isset($mensaje_estado)) {
+            $phtml = "
+            <div class='status'>$mensaje_estado</div>
+            ";
+        }
         return $phtml;
     }
 

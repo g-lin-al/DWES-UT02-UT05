@@ -1,17 +1,17 @@
 <?php
     class DatosUsuario {
-        private $data = [];
+        private $datos = [];
 
         public function __construct() {
-            $this->data = [
+            $this->datos = [
                 ['usuario' => 'guille', 'contrasenia' => '123', 'rol' => 'admin'],
                 ['usuario' => 'medivh', 'contrasenia' => '456', 'rol' => 'user']
             ];
         }
         
-        public function __get(string $propiedad) : mixed {
-            if(property_exists($this, $propiedad)) {
-                return $this->$propiedad;
+        public function __get(string $nombre) : mixed {
+            if(property_exists($this, $nombre)) {
+                return $this->$nombre;
             } else {
                 throw new Exception("Propiedad no existente.");
             }

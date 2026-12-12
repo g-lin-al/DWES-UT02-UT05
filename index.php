@@ -1,15 +1,40 @@
 <?php
-    $titulo = "¡Bienvenido/a a MySushi!";
-    include 'header.php';
-    include 'nav.php';
-    // Meter un include de config con las variables generales, estilo titulo, y otro con tools para métodos etc
-?>
+session_start();
 
-    <!-- Está bien pero debería ser un bloque php para gestionar el main -->
-    <main>
-        <p>Bienvenido. Por favor inicia sesión o crea un usuario.</p>
-    </main>
+include "controlador/Controlador.php";
 
-<?php
-    include 'footer.php';
+//$action = $_GET['action'] ?? 'main';
+if (!isset($_GET['action'])) {
+	$action = "main";
+} else if (empty($_GET['action'])) {
+	$action = "accionNoDefinida";
+} else {
+	$action = $_GET['action'];
+}
+//get/post data
+$params = $_GET;
+unset($params['action']);
+
+if (isset($_SESSION["user"])){
+	$usuario_actual = $_SESSION["user"];
+} else {
+	$usuario_actual = null;
+}
+
+$controlador = new Controlador($usuario_actual, $params);
+if(method_exists($controlador, $action)) {
+
+    $reflection = new ReflectionMethod($controlador, $action);
+    if (!$reflection->isPublic()) {
+	    $controlador->showMethodError($action);
+    } else {
+		if($action == 'login') {
+	    	$controlador->login();
+		} else if($action == 'logout') {
+	    	$controlador->logout();
+		} else {
+	    	$controlador->$action();
+        }
+    }
+}
 ?>
