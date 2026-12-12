@@ -42,7 +42,7 @@ function mostrar_menu() : string{
     return $contenedor_prods;
 }
 
-function actualizar_carta(array $datos) : string {
+function actualizar_carta() : string {
     $array_productos = [];
 
     

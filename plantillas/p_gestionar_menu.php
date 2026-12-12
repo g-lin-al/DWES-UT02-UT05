@@ -1,7 +1,7 @@
 <?php
     include_once ('vista/Vista.php');
     $view = new Vista();
-    $title = "Gestionar menú";
+    $title = "Gestión de carta";
 
     $boton_actualizar = "Actualizar";
     $accion_actualizar = "actualizar_carta";

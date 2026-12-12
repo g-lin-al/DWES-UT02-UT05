@@ -1,7 +1,7 @@
 <?php
     include_once ('vista/Vista.php');
     $view = new Vista();
-    $title = "¡Bienvenido/a a MySushi!";
+    $title = "Generar pedido";
 
     $contenido_main = "";
 

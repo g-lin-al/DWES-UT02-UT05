@@ -23,7 +23,7 @@ class Usuario {
     public function infoUsuario(string $user) : array { // acciones
         $datos_usuario = [];
         foreach($this->datos as $d) {
-            if(($d['user'] == $user)) {
+            if(($d['usuario'] == $user)) {
                 $datos_usuario = $d;
                 break;
             }

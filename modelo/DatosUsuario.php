@@ -3,10 +3,7 @@
         private $datos = [];
 
         public function __construct() {
-            $this->datos = [
-                ['usuario' => 'guille', 'contrasenia' => '123', 'rol' => 'admin'],
-                ['usuario' => 'medivh', 'contrasenia' => '456', 'rol' => 'user']
-            ];
+            $this->datos = $this->montar_datos();
         }
         
         public function __get(string $nombre) : mixed {
@@ -15,5 +12,29 @@
             } else {
                 throw new Exception("Propiedad no existente.");
             }
+        }
+
+        private function montar_datos () {
+            $array_datos = array();
+            $campos = array();
+            $i = 0;
+            $archivo = fopen("modelo/ficheros/usuarios.csv", "r");
+            if ($archivo) {
+                while (($fila = fgetcsv($archivo, 0, ",", "\"", "\n")) != false) {
+                    if (empty($campos)) {
+                        $campos = $fila;
+                        continue;
+                    }
+                    foreach ($fila as $clave=>$valor) {
+                        $array_datos[$i][$campos[$clave]] = $valor;
+                    }
+                    $i++;
+                }
+                if (!feof($archivo)) {
+                    echo "Error: unexpected fgets() fail\n";
+                }
+                fclose($archivo);
+            }
+            return $array_datos;
         }
     }
