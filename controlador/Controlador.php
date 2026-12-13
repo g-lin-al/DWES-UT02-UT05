@@ -46,49 +46,10 @@ class Controlador {
                     if ($prod[4]) {
                         $alergenos = explode(",", $prod[4]);
                         foreach ($alergenos as $alerg) {
-                            switch ($alerg) { // Mejorable, recoger el nombre del alérgeno e introducirlo en la IMG, con un else para frutos de cáscara
-                                case "altramuces":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/altramuces.png" >';
-                                    break;
-                                case "apio":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_apio.png" >';
-                                    break;
-                                case "cacahuetes":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_cacahuetes.png" >';
-                                    break;
-                                case "crustáceos":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_crustáceos.png" >';
-                                    break;
-                                case "frutos de cáscara":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_frutos_de_cáscara.png" >';
-                                    break;
-                                case "gluten":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_gluten.png" >';
-                                    break;
-                                case "huevos":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_huevos.png" >';
-                                    break;
-                                case "lácteos":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_lácteos.png" >';
-                                    break;
-                                case "moluscos":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_moluscos.png" >';
-                                    break;
-                                case "mostaza":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_mostaza.png" >';
-                                    break;
-                                case "pescado":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_pescado.png" >';
-                                    break;
-                                case "sésamo":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_sésamo.png" >';
-                                    break;
-                                case "soja":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_soja.png" >';
-                                    break;
-                                case "sulfitos":
-                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_sulfitos.png" >';
-                                    break;
+                            if ($alerg != "frutos de cáscara") {
+                                $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_'.trim($alerg).'.png" >';
+                            } else {
+                                $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_frutos_de_cáscara.png" >';
                             }
                         }
                     }
@@ -104,7 +65,7 @@ class Controlador {
         }
     }
 
-    public function realizar_pedido() { // POR IMPLEMENTAR
+    public function realizar_pedido() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
 
