@@ -25,7 +25,7 @@ class Controlador {
 
         if ($nombre_usuario == null) {
             $errorInfo = '';
-            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
+            $mensaje_estado = 'No posees el permiso necesario para eso.';
             
             include ('plantillas/p_error.php');
         } else {
@@ -97,7 +97,7 @@ class Controlador {
         $u = new Usuario();
         if ($nombre_usuario == null || $u->infoUsuario($nombre_usuario)["rol"] != "admin") {
             $errorInfo = '';
-            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
+            $mensaje_estado = 'No posees el permiso necesario para eso.';
             
             include ('plantillas/p_error.php');
         } else {
@@ -123,7 +123,7 @@ class Controlador {
         $u = new Usuario();
         if ($nombre_usuario == null || $u->infoUsuario($nombre_usuario)["rol"] != "admin") {
             $errorInfo = '';
-            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
+            $mensaje_estado = 'No posees el permiso necesario para eso.';
 
             include ('plantillas/p_error.php');
         } else {
@@ -135,15 +135,15 @@ class Controlador {
     }
 
     public function accionNoDefinida() : void {
-        $errorInfo = 'Error: acción no definida';
+        $errorInfo = 'Acción no definida';
         $nombre_usuario = $this->nombre_usuario;
-        $mensaje_estado = '';
+        $mensaje_estado = 'No se ha definido ninguna acción';
 
         include ('plantillas/p_error.php');
     }
         
     public function showMethodError(string $methodName) : void {
-        $errorInfo = 'Error: Método no encontrado.';
+        $errorInfo = 'Método no encontrado.';
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
 
@@ -163,7 +163,7 @@ class Controlador {
         $mensaje_estado = '';
         
         if(!isset($this->parametros['user']) || !isset($this->parametros['pass'])) {
-            $errorInfo = 'Error: Introduce usuario y contraseña.';
+            $errorInfo = 'Introduce usuario y contraseña.';
             include ('plantillas/p_error.php');
         } else {
             $user = $this->parametros['user'];
@@ -178,7 +178,7 @@ class Controlador {
                 $nombre_usuario = $user;
                 $mensaje_estado = 'Bienvenid@, '.ucfirst($nombre_usuario);
                 } else {
-                    $mensaje_estado = 'Error: Usuario o contraseña inválidos.';
+                    $mensaje_estado = 'Usuario o contraseña inválidos.';
                 }
 
             include ('plantillas/p_index.php');

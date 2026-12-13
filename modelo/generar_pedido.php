@@ -34,7 +34,7 @@ function get_pedido(array $pedido, string $usuario) : array{
 
 
     $pedido_archivo = [];
-    array_push($pedido_archivo, $usuario, intval($precio_total));
+    array_push($pedido_archivo, $usuario, floatval($precio_total));
     $archivo = fopen("modelo/ficheros/pedidos.csv", "a");
     fputcsv($archivo, $pedido_archivo, "\t", "\"", "\\");
     fclose($archivo);

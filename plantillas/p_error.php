@@ -1,8 +1,8 @@
 <?php
     include_once ('vista/Vista.php');
     $view = new Vista();
-    $title = "Error: página no encontrada";
-    $contenido_main = "ERROR: esta página no existe.";
+    $title = "Error";
+    $contenido_main = "ERROR:";
 
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
