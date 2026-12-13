@@ -173,14 +173,6 @@ class Controlador {
 
         include ('plantillas/p_error.php');
     }
-            
-    public function userNotAllowed() : void {
-        $errorInfo = 'User not allowed';
-        $nombre_usuario = $this->nombre_usuario;
-        $mensaje_estado = '';
-
-        include ('plantillas/p_error.php');
-    }
 
     public function login() : void {
         $nombre_usuario = null;
