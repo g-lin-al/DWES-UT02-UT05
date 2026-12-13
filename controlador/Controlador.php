@@ -41,7 +41,7 @@ class Controlador {
                     ';
                     $contenido_main .= '            <img class="foto_menu" src="IMG/'.$prod["3"].'" >
                                 <p>'.$prod["0"].': '.$prod["1"].' -> '.$prod["2"].'€</p>
-                                <input type="number" name="pr'.$cont_lineas.'" placeholder="Cantidad" >';
+                                <input type="number" name="'.$cont_lineas.'" placeholder="Cantidad" >';
                     
                     if ($prod[4]) {
                         $alergenos = explode(",", $prod[4]);
@@ -49,7 +49,8 @@ class Controlador {
                             if ($alerg != "frutos de cáscara") {
                                 $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_'.trim($alerg).'.png" >';
                             } else {
-                                $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_frutos_de_cáscara.png" >';
+                                $cascara = "ale_frutos_de_cáscara";
+                                $contenido_main .= '<img class="foto_alergeno" src="IMG/'.$cascara.'.png" >';
                             }
                         }
                     }
@@ -68,8 +69,22 @@ class Controlador {
     public function realizar_pedido() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
+        $contenido_main = "";
 
-        $contenido_main = print_r($_GET);
+        $pedido = $_GET;
+
+        include ('modelo/generar_pedido.php');
+        $array_factura = get_pedido($pedido, $_SESSION["user"]);
+
+        include ('vista/Vista.php');
+        $vista = new Vista();
+        foreach ($array_factura["productos"] as $obj) {
+            $imploded = explode(",", $obj);
+            $obj_format = $imploded[0]." ".$imploded[1]." ".$imploded[2]."€/u -> ".$imploded[4]." unidades.";
+
+            $contenido_main .= $vista->parrafo($obj_format);
+        }
+        $contenido_main .= $vista->parrafo("TOTAL: ".$array_factura["total"]."€");
 
         include ('plantillas/p_factura.php');
     }
@@ -103,6 +118,7 @@ class Controlador {
     public function actualizar_carta() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = 'Carta actualizada.';
+
         include ("modelo/Usuario.php");
         $u = new Usuario();
         if ($nombre_usuario == null || $u->infoUsuario($nombre_usuario)["rol"] != "admin") {

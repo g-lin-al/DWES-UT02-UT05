@@ -52,6 +52,7 @@ a:hover {
 .gen_pedido {
     width: 25%;
     margin: 10px;
+    background-color: rgb(212, 240, 249);
     padding: 15px;
     justify-content: center;
     align-items: center;
