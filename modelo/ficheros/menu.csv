@@ -4,7 +4,7 @@ Nigiri	Atún	2.25	nigiri_atun.png
 Nigiri	"Atún rojo flambeado"	2.35	nigiri_atun_rojo_flambeado.png	
 Nigiri	Langostino	1.85	nigiri_ebi.png	
 Nigiri	Anguila	2.25	nigiri_anguila.png	
-Maki	Salmón	0.70	maki_salmon.png	
+Maki	Salmón	0.7	maki_salmon.png	
 Maki	Aguacate	0.60	maki_aguacate.png	
 Maki	Langostino	0.75	maki_ebi.png	"gluten, soja, moluscos"
 Maki	Atún	0.70	maki_atun.png	
@@ -30,9 +30,9 @@ Otros	Arroz	4.00	arroz.png
 Bebida	"Agua Cabreiroá 500"	1.50	cabreiroa_500.png	
 Bebida	"Agua Cabreiroá 1500"	2.50	cabreiroa_1500.png	
 Bebida	"Coca Cola"	2.30	coke.png	
-Bebida	"Coca Cola Light"	2.30	coke_light.png	
+Bebida	"Coca Cola Light"	2.3	coke_light.png	
 Bebida	"Coca Cola Zero"	2.30	coke_zero.png	
-Bebida	"Kas Naranja"	2.30	kas_naranja.png	
-Bebida	"Kas Limón"	2.30	kas_limon.png	
-Bebida	"Aquarius Naranja"	2.30	aquarius_naranja.png	
-Bebida	"Aquarius Limón"	2.30	aquarius_limon.png	
+Bebida	"Kas Naranja"	2.3	kas_naranja.png	
+Bebida	"Kas Limón"	2.3	kas_limon.png	
+Bebida	"Aquarius Naranja"	2.3	aquarius_naranja.png	
+Bebida	"Aquarius Limón"	2.3	aquarius_limon.png	

@@ -27,10 +27,19 @@ class Controlador {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
 
-        include ("modelo/gestionar_menu.php");
-
-        $contenedor_prods = mostrar_menu();
-        include('plantillas/p_gestionar_menu.php');
+        include ("modelo/Usuario.php");
+        $u = new Usuario();
+        if ($nombre_usuario == null || $u->infoUsuario($nombre_usuario)["rol"] != "admin") {
+            $errorInfo = '';
+            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
+            
+            include ('plantillas/p_error.php');
+        } else {
+            include ("modelo/gestionar_menu.php");
+            $contenedor_prods = mostrar_menu();
+    
+            include('plantillas/p_gestionar_menu.php');
+        }
     }
 
     public function mejores_clientes() {
@@ -43,13 +52,19 @@ class Controlador {
     public function actualizar_carta() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = 'Carta actualizada.';
-        $accion = $_GET["action"];
+        include ("modelo/Usuario.php");
+        $u = new Usuario();
+        if ($nombre_usuario == null || $u->infoUsuario($nombre_usuario)["rol"] != "admin") {
+            $errorInfo = '';
+            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
 
-
-        include ("modelo/gestionar_menu.php");
-        $contenedor_prods = actualizar_carta();
-
-        include('plantillas/p_gestionar_menu.php');
+            include ('plantillas/p_error.php');
+        } else {
+            include ("modelo/gestionar_menu.php");
+            $contenedor_prods = actualizar_carta();
+    
+            include('plantillas/p_gestionar_menu.php');
+        }
     }
 
     public function accionNoDefinida() : void {
