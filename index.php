@@ -6,7 +6,7 @@ include "controlador/Controlador.php";
 //$action = $_GET['action'] ?? 'main';
 if (!isset($_GET['action'])) {
 	$action = "main";
-} else if (empty($_GET['action'])) {
+} else if (empty($_GET['action']) || !method_exists('Controlador', $_GET['action'])) {
 	$action = "accionNoDefinida";
 } else {
 	$action = $_GET['action'];

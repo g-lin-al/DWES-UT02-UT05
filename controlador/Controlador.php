@@ -111,7 +111,31 @@ class Controlador {
     public function mejores_clientes() {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
+        $clientes = [];
+        $contenido_main = "";
 
+        include('modelo/generar_pedido.php');
+        $pedidos = get_pedidos();
+
+        foreach ($pedidos as $p) {
+            if ($p != null && !isset($clientes[$p[0]])) {
+                $clientes[$p[0]] = [];
+                $clientes[$p[0]]["pedidos"] = 1;
+                $clientes[$p[0]]["gastado"] = $p[1];
+            } else if ($p != null && $clientes[$p[0]]) {
+                $clientes[$p[0]]["pedidos"]++;
+                $clientes[$p[0]]["gastado"] += $p[1];
+            }
+        }
+
+        include ("vista/Vista.php");
+        $vista = new Vista();
+        foreach ($clientes as $us => $datos) {
+            $cliente = "";
+            $cliente = ucfirst($us).' ha realizado '.$datos["pedidos"].' pedidos ('.$datos["gastado"].'€ en total).';
+            $contenido_main .= $vista->parrafo($cliente);
+        }
+        
         include ('plantillas/p_mejores_clientes.php');
     }
 

@@ -41,3 +41,17 @@ function get_pedido(array $pedido, string $usuario) : array{
 
     return $pedido_total;
 }
+
+function get_pedidos() {
+    $array_pedidos = [];
+    $file = fopen("modelo/ficheros/pedidos.csv", "r");
+    $cont_lineas = 0;
+
+    while(!feof($file)) {
+        $array_pedidos[$cont_lineas] = fgetcsv($file, 0, "\t", "\"", "\\");
+        $cont_lineas++;
+    }
+
+    fclose($file);
+    return $array_pedidos;
+}

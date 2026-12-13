@@ -14,7 +14,6 @@
             }
         }
 
-        // Función que recoge los datos de usuarios.csv y los monta en un array que poder utilizar en el constructor
         private function montar_datos () {
             $array_datos = array();
             $campos = array();

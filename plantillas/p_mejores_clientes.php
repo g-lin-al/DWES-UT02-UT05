@@ -3,8 +3,6 @@
     $view = new Vista();
     $title = "Mejores clientes";
 
-    $contenido_main = "";
-
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
     }
