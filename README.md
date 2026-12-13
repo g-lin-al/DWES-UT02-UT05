@@ -1,4 +1,4 @@
-Versión 0.4 -> (La Versión 0.3 fue suprimida por falta de tiempo) EN PROCESO DE IMPLEMENTACIÓN.
+Versión 0.4 -> Implementación del modelo MVC. Usuarios y funcionalidades frente a roles. Uso de archivos en el Modelo, con su respectivo tratamiento.
 
 Versión 0.2 -> Segunda entrega parcial, comentarios con funcionalidades a medio implementar, primer feedback tenido en cuenta y más bloques PHP de generación de contenido en base al usuario
 
