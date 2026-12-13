@@ -38,3 +38,35 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+.foto_menu {
+    height: 60px;
+}
+
+.contenedor_pedidos {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.gen_pedido {
+    width: 25%;
+    margin: 10px;
+    padding: 15px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid midnightblue;
+    border-radius: 15px;
+}
+
+.gen_pedido:hover {
+    box-shadow: 5px 5px 5px grey;
+}
+
+.gen_pedido input {
+    display: block;
+}
+
+.foto_alergeno {
+    width: 30px;
+}

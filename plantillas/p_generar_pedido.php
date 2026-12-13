@@ -2,8 +2,10 @@
     include_once ('vista/Vista.php');
     $view = new Vista();
     $title = "Generar pedido";
+    $boton_pedir = "Realizar pedido";
+    $accion_pedir = "realizar_pedido";
 
-    $contenido_main = "";
+    $contenido_main = $contenido_main;
 
     if(!is_null($mensaje_estado) && !is_string($mensaje_estado)) {
         $mensaje_estado = null;
@@ -28,7 +30,11 @@
 <?= $view->navFin() ?>
 
 <?= $view->mainIni() ?>
-<?= $view->parrafo($contenido_main) ?>
+<?= $view->formIni() ?>
+<?= $view->actionButton($boton_pedir, $accion_pedir); ?>
+<?= $view->divIni($contenido_main) ?>
+<?= $view->divFin() ?>
+<?= $view->formFin() ?>
 <?= $view->checkShowStatusDiv($mensaje_estado) ?>
 <?= $view->mainFin() ?>
 

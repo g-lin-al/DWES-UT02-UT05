@@ -20,7 +20,97 @@ class Controlador {
         $nombre_usuario = $this->nombre_usuario;
         $mensaje_estado = '';
 
-        include ('plantillas/p_generar_pedido.php');
+        include ("modelo/Usuario.php");
+        $u = new Usuario();
+
+        if ($nombre_usuario == null) {
+            $errorInfo = '';
+            $mensaje_estado = 'ERROR: no posees el permiso necesario para eso.';
+            
+            include ('plantillas/p_error.php');
+        } else {
+            include ("modelo/generar_pedido.php");
+            $prods = get_productos();
+
+            $cont_lineas = 0;
+            $contenido_main = "<div class='contenedor_pedidos'>";
+            foreach ($prods as $prod) {
+                if ($prod != []) {
+                    $contenido_main .= '
+                            <div class="gen_pedido">
+                    ';
+                    $contenido_main .= '            <img class="foto_menu" src="IMG/'.$prod["3"].'" >
+                                <p>'.$prod["0"].': '.$prod["1"].' -> '.$prod["2"].'€</p>
+                                <input type="number" name="pr'.$cont_lineas.'" placeholder="Cantidad" >';
+                    
+                    if ($prod[4]) {
+                        $alergenos = explode(",", $prod[4]);
+                        foreach ($alergenos as $alerg) {
+                            switch ($alerg) { // Mejorable, recoger el nombre del alérgeno e introducirlo en la IMG, con un else para frutos de cáscara
+                                case "altramuces":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/altramuces.png" >';
+                                    break;
+                                case "apio":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_apio.png" >';
+                                    break;
+                                case "cacahuetes":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_cacahuetes.png" >';
+                                    break;
+                                case "crustáceos":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_crustáceos.png" >';
+                                    break;
+                                case "frutos de cáscara":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_frutos_de_cáscara.png" >';
+                                    break;
+                                case "gluten":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_gluten.png" >';
+                                    break;
+                                case "huevos":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_huevos.png" >';
+                                    break;
+                                case "lácteos":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_lácteos.png" >';
+                                    break;
+                                case "moluscos":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_moluscos.png" >';
+                                    break;
+                                case "mostaza":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_mostaza.png" >';
+                                    break;
+                                case "pescado":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_pescado.png" >';
+                                    break;
+                                case "sésamo":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_sésamo.png" >';
+                                    break;
+                                case "soja":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_soja.png" >';
+                                    break;
+                                case "sulfitos":
+                                    $contenido_main .= '<img class="foto_alergeno" src="IMG/ale_sulfitos.png" >';
+                                    break;
+                            }
+                        }
+                    }
+                    $contenido_main .= '
+                            </div>
+                    ';
+                    $cont_lineas++;
+                }
+            }
+            $contenido_main .= "</div>";
+
+            include ('plantillas/p_generar_pedido.php');
+        }
+    }
+
+    public function realizar_pedido() { // POR IMPLEMENTAR
+        $nombre_usuario = $this->nombre_usuario;
+        $mensaje_estado = '';
+
+        $contenido_main = print_r($_GET);
+
+        include ('plantillas/p_factura.php');
     }
 
     public function gestionar_carta() : void {
